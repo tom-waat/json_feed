@@ -2,8 +2,9 @@
 
 namespace Drupal\json_feed\Tests\Views\Plugin;
 
+use Drupal\Component\Serialization\Json;
 use Drupal\Core\Url;
-use Drupal\views\Tests\Plugin\PluginTestBase;
+use Drupal\Tests\views\Functional\ViewTestBase;
 use Drupal\views\Tests\ViewTestData;
 
 /**
@@ -12,7 +13,7 @@ use Drupal\views\Tests\ViewTestData;
  * @group views
  * @see \Drupal\json_feed\Plugin\views\display\JsonFeed
  */
-class DisplayJsonFeedTest extends PluginTestBase {
+class DisplayJsonFeedTest extends ViewTestBase {
 
   const ADMIN_NAME = 'John Appleseed';
 
@@ -67,7 +68,7 @@ class DisplayJsonFeedTest extends PluginTestBase {
   /**
    * {@inheritdoc}
    */
-  protected function setUp() {
+  protected function setUp($import_test_views = TRUE) {
     parent::setUp();
 
     ViewTestData::createTestViews(get_class($this), ['json_feed_test_views']);
@@ -97,7 +98,7 @@ class DisplayJsonFeedTest extends PluginTestBase {
    * Tests the rendered feed output.
    */
   public function testFeedOutput() {
-    $json_response = $this->drupalGetJSON($this->feedPath);
+    $json_response = Json::decode($this->drupalGet($this->feedPath, ['query' => ['_format' => 'json']]));
     $this->assertResponse(200);
 
     $this->assertTrue(array_key_exists('version', $json_response), 'JSON Feed version present.');
@@ -127,7 +128,7 @@ class DisplayJsonFeedTest extends PluginTestBase {
    * Tests the feed items.
    */
   public function testFeedItems() {
-    $json_response = $this->drupalGetJSON($this->feedPath);
+    $json_response = Json::decode($this->drupalGet($this->feedPath, ['query' => ['_format' => 'json']]));
     $this->assertEqual($this->expectedFirstPageItems(), count($json_response['items']), 'JSON Feed returned ' . $this->expectedFirstPageItems() . ' items.');
     $item = $json_response['items'][0];
 
@@ -142,7 +143,7 @@ class DisplayJsonFeedTest extends PluginTestBase {
    * Test the author feed items.
    */
   public function testFeedItemAuthor() {
-    $json_response = $this->drupalGetJSON($this->feedPath);
+    $json_response = Json::decode($this->drupalGet($this->feedPath, ['query' => ['_format' => 'json']]));
     $item = $json_response['items'][0];
     $this->assertTrue(array_key_exists('author', $item), 'JSON Feed item author attribute present.');
     $author_info = $item['author'];
@@ -154,7 +155,7 @@ class DisplayJsonFeedTest extends PluginTestBase {
    * Test fields that should not include HTML.
    */
   public function testHtmlPresence() {
-    $json_response = $this->drupalGetJSON($this->feedPath);
+    $json_response = Json::decode($this->drupalGet($this->feedPath, ['query' => ['_format' => 'json']]));
     array_walk_recursive($json_response, function ($item, $key) {
       if (!is_array($item) && !in_array($key, $this->htmlAllowedAttributes)) {
         $this->assertEqual(strip_tags($item), $item, 'JSON Feed item: \'' . $key . '\' does not contain HTML.');
@@ -166,7 +167,7 @@ class DisplayJsonFeedTest extends PluginTestBase {
    * Test feed item pagination.
    */
   public function testFeedPagnation() {
-    $feed_content = $this->drupalGetJSON($this->feedPath);
+    $feed_content = Json::decode($this->drupalGet($this->feedPath, ['query' => ['_format' => 'json']]));
     if ($this->feedItemsPerPage < $this->nodesToCreate) {
       $this->assertTrue(array_key_exists('next_url', $feed_content), 'JSON Feed next_url attribute present.');
     }
@@ -200,7 +201,7 @@ class DisplayJsonFeedTest extends PluginTestBase {
     if (empty($feed_content['next_url'])) {
       return NULL;
     }
-    return $this->drupalGetJSON($feed_content['next_url']);
+    return Json::decode($this->drupalGet($feed_content['next_url'], ['query' => ['_format' => 'json']]));
   }
 
   /**
@@ -210,7 +211,7 @@ class DisplayJsonFeedTest extends PluginTestBase {
    *   An array of JSON feed attributes/items.
    */
   protected function getFeedLastPage() {
-    $feed_content = $this->drupalGetJSON($this->feedPath);
+    $feed_content = Json::decode($this->drupalGet($this->feedPath, ['query' => ['_format' => 'json']]));
     if (empty($feed_content['next_url'])) {
       return $feed_content;
     }
