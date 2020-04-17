@@ -30,6 +30,14 @@ class DisplayJsonFeedTest extends ViewTestBase {
     'json_feed_test_views',
   ];
 
+
+  /**
+   * Set theme for testing.
+   *
+   * @var string
+   */
+  protected $defaultTheme = 'stark';
+
   /**
    * Views used by this test.
    *
