@@ -1,6 +1,6 @@
 <?php
 
-namespace Drupal\json_feed\Tests\Views\Plugin;
+namespace Drupal\Tests\json_feed\Functional;
 
 use Drupal\Component\Serialization\Json;
 use Drupal\Core\Url;
