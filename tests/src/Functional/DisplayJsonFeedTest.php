@@ -22,7 +22,7 @@ class DisplayJsonFeedTest extends ViewTestBase {
    *
    * @var array
    */
-  public static $modules = [
+  protected static $modules = [
     'block',
     'node',
     'views',
