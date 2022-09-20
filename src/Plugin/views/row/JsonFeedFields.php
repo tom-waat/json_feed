@@ -255,7 +255,7 @@ class JsonFeedFields extends RowPluginBase {
    * @param string $field_id
    *   The ID assigned to the required field in the display.
    *
-   * @return null|string
+   * @return string
    *   The absolute URL for the field's value.
    */
   protected function getAbsoluteUrlForField($row_index, $field_id) {
@@ -266,7 +266,7 @@ class JsonFeedFields extends RowPluginBase {
       }
       return Url::fromUserInput($field_value)->setAbsolute()->toString();
     }
-    return NULL;
+    return '';
   }
 
   /**
