@@ -3,12 +3,26 @@
     "description": "Extends Views to provide a JSON Feed (an alternative or supplement to RSS or Atom) display plugin.",
     "type": "drupal-module",
     "keywords": ["Drupal"],
-    "license": "GPL-2.0+",
+    "license": "GPL-2.0-or-later",
     "homepage": "https://www.drupal.org/project/json_feed",
     "minimum-stability": "dev",
     "support": {
         "issues": "https://www.drupal.org/project/issues/json_feed",
         "source": "https://git.drupalcode.org/project/json_feed"
     },
-    "require": {}
+    "require-dev": {
+        "drupal/coder": "^8.3",
+        "phpstan/phpstan-deprecation-rules": "1.1.x-dev"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "scripts": {
+        "phpcs": "vendor/bin/phpcs src tests -p",
+        "test": [
+            "@phpcs"
+        ]
+    }
 }
