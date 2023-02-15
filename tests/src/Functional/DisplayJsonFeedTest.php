@@ -5,7 +5,6 @@ namespace Drupal\Tests\json_feed\Functional;
 use Drupal\Component\Serialization\Json;
 use Drupal\Core\Url;
 use Drupal\Tests\views\Functional\ViewTestBase;
-use Drupal\views\Tests\ViewTestData;
 
 /**
  * Tests the json_feed display plugin.
@@ -117,8 +116,7 @@ class DisplayJsonFeedTest extends ViewTestBase {
     $this->assertEquals('Test feed description.', $json_response['description'], 'JSON Feed description set correctly.');
 
     $this->assertTrue(array_key_exists('home_page_url', $json_response), 'JSON Feed home_page_url present.');
-    // @TODO: Implement test for home_page_url attribute value.
-
+    // @todo Implement test for home_page_url attribute value.
     $this->assertTrue(array_key_exists('feed_url', $json_response), 'JSON Feed feed_url present.');
     $this->assertTrue(strpos($json_response['feed_url'], $this->feedPath) !== FALSE, 'JSON Feed feed_url set correctly.');
 
@@ -142,7 +140,7 @@ class DisplayJsonFeedTest extends ViewTestBase {
     $this->assertTrue(array_key_exists('date_modified', $item), 'JSON Feed item date_modified attribute present.');
     $this->assertTrue(array_key_exists('tags', $item), 'JSON Feed item tags attribute present.');
 
-    // @TODO: Test remaining item attributes.
+    // @todo Test remaining item attributes.
   }
 
   /**

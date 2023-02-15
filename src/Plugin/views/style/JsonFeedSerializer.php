@@ -246,7 +246,7 @@ class JsonFeedSerializer extends StylePluginBase {
     // Figure out which display which has a path we're using for this feed. If
     // there isn't one, use the global $base_url.
     $link_display_id = $this->view->display_handler->getLinkDisplay();
-    if ($link_display_id && $display = $this->view->displayHandlers->get($link_display_id)) {
+    if ($link_display_id && $this->view->displayHandlers->get($link_display_id)) {
       $url = $this->view->getUrl(NULL, $link_display_id);
     }
 
