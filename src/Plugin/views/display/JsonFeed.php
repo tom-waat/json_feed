@@ -119,9 +119,7 @@ class JsonFeed extends Feed {
    */
   public function render() {
     $build = [];
-    $build['#markup'] = $this->getRenderer()->executeInRenderContext(new RenderContext(), function () {
-      return $this->view->style_plugin->render();
-    });
+    $build['#markup'] = $this->getRenderer()->executeInRenderContext(new RenderContext(), fn() => $this->view->style_plugin->render());
 
     $this->view->element['#content_type'] = $this->view->getRequest()->getMimeType('json');
 

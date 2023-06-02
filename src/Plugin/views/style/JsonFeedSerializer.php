@@ -161,6 +161,7 @@ class JsonFeedSerializer extends StylePluginBase {
    * {@inheritdoc}
    */
   public function render() {
+    $feed = [];
     // Build items list.
     $items = [];
     foreach ($this->view->result as $row_index => $row) {
@@ -201,6 +202,7 @@ class JsonFeedSerializer extends StylePluginBase {
    *   An array containing the feed's author data.
    */
   protected function getAuthor() {
+    $author = [];
     if (empty($this->options['author'])) {
       return [];
     }
@@ -243,6 +245,7 @@ class JsonFeedSerializer extends StylePluginBase {
    * The URL of the feed.
    */
   protected function getFeedHomePageUrl() {
+    $url = NULL;
     // Figure out which display which has a path we're using for this feed. If
     // there isn't one, use the global $base_url.
     $link_display_id = $this->view->display_handler->getLinkDisplay();
