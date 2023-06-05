@@ -2,7 +2,7 @@ name: 'JSON Feed Test Views'
 type: module
 description: 'Provides default views for json_feed tests.'
 package: Testing
-core_version_requirement: ^8.7.7 || ^9
+core_version_requirement: ^9 || ^10
 dependencies:
   - drupal:views
   - json_feed:json_feed

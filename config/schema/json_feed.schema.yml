@@ -1,13 +1,13 @@
 views.display.json_feed:
- type: views_display
- label: 'JSON Feed display options'
- mapping:
-  sitename_title:
-    type: boolean
-    label: 'Use the site name for the title'
-  path:
-    type: string
-    label: 'Feed display path'
+  type: views_display
+  label: 'JSON Feed display options'
+  mapping:
+    sitename_title:
+      type: boolean
+      label: 'Use the site name for the title'
+    path:
+      type: string
+      label: 'Feed display path'
 
 views.style.json_feed_serializer:
   type: views_style
