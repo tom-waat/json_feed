@@ -73,7 +73,9 @@ class JsonFeed extends Feed {
     $cache_metadata = CacheableMetadata::createFromRenderArray($build);
     $response->addCacheableDependency($cache_metadata);
 
-    $response->headers->set('Content-type', $build['#content_type']);
+    if (!empty($build['#content_type'])) {
+      $response->headers->set('Content-type', $build['#content_type']);
+    }
 
     return $response;
   }
