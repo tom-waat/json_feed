@@ -10,9 +10,12 @@
         "issues": "https://www.drupal.org/project/issues/json_feed",
         "source": "https://git.drupalcode.org/project/json_feed"
     },
+    "require": {
+        "php": ">=7.4"
+    },
     "require-dev": {
         "drupal/coder": "^8.3",
-        "phpstan/phpstan-deprecation-rules": "1.1.x-dev"
+        "rector/rector": "^0.17.0"
     },
     "config": {
         "allow-plugins": {
@@ -21,8 +24,11 @@
     },
     "scripts": {
         "phpcs": "vendor/bin/phpcs src tests -p",
+        "rector": "vendor/bin/rector process --dry-run",
+        "rector-fix": "vendor/bin/rector process",
         "test": [
-            "@phpcs"
+            "@phpcs",
+            "@rector"
         ]
     }
 }

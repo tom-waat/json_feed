@@ -14,7 +14,7 @@ use Drupal\Tests\views\Functional\ViewTestBase;
  */
 class DisplayJsonFeedTest extends ViewTestBase {
 
-  const ADMIN_NAME = 'John Appleseed';
+  public const ADMIN_NAME = 'John Appleseed';
 
   /**
    * Modules to enable.
@@ -133,7 +133,8 @@ class DisplayJsonFeedTest extends ViewTestBase {
    */
   public function testFeedItems() {
     $json_response = Json::decode($this->drupalGet($this->feedPath, ['query' => ['_format' => 'json']]));
-    $this->assertEquals($this->expectedFirstPageItems(), count($json_response['items']), 'JSON Feed returned ' . $this->expectedFirstPageItems() . ' items.');
+    $expectedFirstPageItems = $this->expectedFirstPageItems();
+    $this->assertEquals($expectedFirstPageItems, is_countable($json_response['items']) ? count($json_response['items']) : 0, "JSON Feed returned $expectedFirstPageItems items.");
     $item = $json_response['items'][0];
 
     $this->assertTrue(array_key_exists('date_published', $item), 'JSON Feed item date_published attribute present.');
@@ -162,7 +163,7 @@ class DisplayJsonFeedTest extends ViewTestBase {
     $json_response = Json::decode($this->drupalGet($this->feedPath, ['query' => ['_format' => 'json']]));
     array_walk_recursive($json_response, function ($item, $key) {
       if (!is_array($item) && !in_array($key, $this->htmlAllowedAttributes)) {
-        $this->assertEquals(strip_tags($item), $item, 'JSON Feed item: \'' . $key . '\' does not contain HTML.');
+        $this->assertEquals(strip_tags($item), $item, "JSON Feed item: '$key' does not contain HTML.");
       }
     });
   }
@@ -178,7 +179,8 @@ class DisplayJsonFeedTest extends ViewTestBase {
     else {
       $this->assertFalse(array_key_exists('next_url', $feed_content), 'JSON Feed next_url attribute not present.');
     }
-    $this->assertEquals($this->expectedFirstPageItems(), count($feed_content['items']), 'JSON Feed first page returned ' . $this->expectedFirstPageItems() . ' items.');
+    $expectedFirstPageItems = $this->expectedFirstPageItems();
+    $this->assertEquals($this->expectedFirstPageItems(), is_countable($feed_content['items']) ? count($feed_content['items']) : 0, "JSON Feed first page returned $expectedFirstPageItems items.");
   }
 
   /**
@@ -189,7 +191,7 @@ class DisplayJsonFeedTest extends ViewTestBase {
 
     $this->assertFalse(array_key_exists('next_url', $feed_content), 'JSON Feed next_url attribute not present on last page.');
     $expectedLastPageItemsCount = $this->nodesToCreate % $this->feedItemsPerPage;
-    $this->assertEquals($expectedLastPageItemsCount, count($feed_content['items']), 'JSON Feed last page returned ' . $expectedLastPageItemsCount . ' items.');
+    $this->assertEquals($expectedLastPageItemsCount, is_countable($feed_content['items']) ? count($feed_content['items']) : 0, "JSON Feed last page returned $expectedLastPageItemsCount items.");
   }
 
   /**
@@ -201,7 +203,7 @@ class DisplayJsonFeedTest extends ViewTestBase {
    * @return array
    *   An array of JSON feed attributes/items.
    */
-  protected function getFeedNextPage(array $feed_content) {
+  protected function getFeedNextPage(array $feed_content): array {
     if (empty($feed_content['next_url'])) {
       return NULL;
     }
@@ -214,7 +216,7 @@ class DisplayJsonFeedTest extends ViewTestBase {
    * @return array
    *   An array of JSON feed attributes/items.
    */
-  protected function getFeedLastPage() {
+  protected function getFeedLastPage(): array {
     $feed_content = Json::decode($this->drupalGet($this->feedPath, ['query' => ['_format' => 'json']]));
     if (empty($feed_content['next_url'])) {
       return $feed_content;
@@ -231,7 +233,7 @@ class DisplayJsonFeedTest extends ViewTestBase {
    * @return int
    *   The expected number of items on the feed's first page.
    */
-  protected function expectedFirstPageItems() {
+  protected function expectedFirstPageItems(): int {
     return min($this->feedItemsPerPage, $this->nodesToCreate);
   }
 
